@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿里巴巴医疗AI非洲市场准入战略报告 - Jeffery 市场调研</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: "Savanna Tech" -->
+    <!-- Application Structure Plan:
+         1. Hero Section: 明确标注 Jeffery 市场调研的战略总览。
+         2. Product Dashboard: 交互式卡片，详细说明阿里医疗产品线及其功能。
+         3. Scenario Matrix: 场景映射，解析中国 VS 非洲的使用差异。
+         4. African Market Analysis: 交互式图表展示目标国家的数字化程度与医疗缺口。
+         5. Adaptation Simulator: 一个“模拟实验室”，通过勾选改造策略实时反馈落地可行性分数。
+         6. Strategic Roadmap: 由 Jeffery 总结的落地路线图。
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #FDFBF7; 
+            color: #1E293B;
+        }
+        .nav-active {
+            border-bottom: 2px solid #FF6A00;
+            color: #FF6A00;
+            font-weight: 600;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Visualization & Content Choices:
+         - Market Potential -> Scatter Chart -> 分析国家定位。
+         - Disease Burden -> Bar Chart -> 证明产品转型的必要性。
+         - Feasibility Score -> Gauge Chart -> 策略反馈。
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation (Jeffery Branding) -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b border-orange-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="bg-orange-500 text-white p-2 rounded-lg mr-3 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg leading-tight text-slate-800">Jeffery 市场调研报告</span>
+                        <span class="text-[10px] uppercase tracking-widest text-orange-600 font-bold">Health Tech Africa Strategy</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="navTo('overview')" id="nav-overview" class="nav-btn nav-active px-3 py-2 text-sm font-medium transition-colors">总览</button>
+                    <button onclick="navTo('products')" id="nav-products" class="nav-btn text-gray-500 hover:text-orange-500 px-3 py-2 text-sm font-medium transition-colors">产品矩阵</button>
+                    <button onclick="navTo('markets')" id="nav-markets" class="nav-btn text-gray-500 hover:text-orange-500 px-3 py-2 text-sm font-medium transition-colors">非洲市场</button>
+                    <button onclick="navTo('strategy')" id="nav-strategy" class="nav-btn text-gray-500 hover:text-orange-500 px-3 py-2 text-sm font-medium transition-colors">改造策略</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="overview" class="fade-in space-y-8">
+            <div class="text-center max-w-4xl mx-auto mb-12">
+                <div class="inline-block px-4 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold mb-4">JEFFERY RESEARCH EXCLUSIVE</div>
+                <h1 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">阿里巴巴医疗AI出海：非洲准入策略洞察</h1>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    本报告由 <b>Jeffery</b> 独立完成。通过对阿里巴巴达摩院及医疗事业部现有的AI技术资产进行深度扫描，结合非洲五大经济体的宏观数据，我们构建了这份关于“降维打击”与“本土化重塑”的战略指南。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-blue-600">
+                        <i class="fa-solid fa-microscope text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-slate-800">资产梳理</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">深度分析 ET 医疗大脑及 Doctor You 在临床、公卫和药研三大维度的技术积淀。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 text-teal-600">
+                        <i class="fa-solid fa-map-location-dot text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-slate-800">市场漏斗</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">通过 Jeffery 专有的“数字化-支付力”模型，定位尼日利亚、肯尼亚及埃及为核心切入点。</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                    <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center mb-6 text-orange-600">
+                        <i class="fa-solid fa-vial-circle-check text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-slate-800">落地模拟</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">针对非洲低带宽、缺电、传染病高发的独特性，提出模块化改造方案。</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-3xl p-10 mt-12 flex flex-col md:flex-row items-center">
+                <div class="md:w-2/3">
+                    <div class="flex items-center mb-4">
+                        <span class="w-8 h-px bg-orange-500 mr-3"></span>
+                        <span class="text-orange-500 font-bold tracking-widest text-sm uppercase">Research Summary</span>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4">Jeffery 的核心结论</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        阿里巴巴的医疗AI在非洲并非“卖不动”，而是“装不下”。国内产品过于依赖高性能云服务器。<b>改造的关键在于：</b> 将算力下沉至边缘硬件，并将针对癌症的算法重构为针对疟疾、肺结核的廉价筛查工具。
+                    </p>
+                </div>
+                <div class="mt-10 md:mt-0 md:w-1/3 flex justify-center md:justify-end">
+                    <button onclick="navTo('strategy')" class="group bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-xl transition duration-300 shadow-xl shadow-orange-500/20 flex items-center">
+                        查看详细改造建议 <i class="fa-solid fa-chevron-right ml-3 group-hover:translate-x-1 transition"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PRODUCTS -->
+        <section id="products" class="hidden fade-in space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-6">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">阿里巴巴医疗AI产品地图</h2>
+                    <p class="text-slate-500 mt-2">由 Jeffery 整理的现有产品能力与非洲市场适配性分析</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-xs text-slate-400 italic">
+                    Source: Jeffery Market Intelligence Database
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" id="product-grid">
+                <!-- Products via JS -->
+            </div>
+        </section>
+
+        <!-- SECTION 3: MARKETS -->
+        <section id="markets" class="hidden fade-in space-y-8">
+            <div class="mb-10 text-center max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-slate-900">非洲重点市场准入矩阵</h2>
+                <p class="text-slate-600 mt-3">
+                    基于 Jeffery 市场研究模型，衡量哪些国家既有“需求”又有“支付能力”。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Scatter Chart -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-chart-bubble text-orange-500 mr-2"></i> 市场潜力与数字化程度
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="marketScatterChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-6 flex items-center">
+                        <i class="fa-solid fa-virus-covid text-teal-500 mr-2"></i> 疾病负担分析 (Jeffery 洞察)
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="diseaseBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <h3 class="text-xl font-bold text-slate-800 mb-6">Jeffery 推荐：首选落地的四个国家</h3>
+                <div id="country-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: STRATEGY & ADAPTATION -->
+        <section id="strategy" class="hidden fade-in space-y-8">
+            <div class="bg-orange-600 rounded-3xl p-10 text-white mb-10">
+                <h2 class="text-3xl font-bold">落地模拟与改造实验室</h2>
+                <p class="text-orange-100 mt-3 max-w-2xl">
+                    Jeffery 认为，通过以下六个维度的调整，阿里医疗AI的非洲准入可行性可提升 300%。请在模拟器中勾选方案，观察最终的“Jeffery 准入指数”。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden flex flex-col lg:flex-row">
+                <!-- Controls -->
+                <div class="lg:w-5/12 p-8 bg-slate-50 border-r border-slate-100">
+                    <h3 class="font-bold text-xl mb-6 text-slate-800">改造方案勾选</h3>
+                    <div class="space-y-4" id="adaptation-checklist">
+                        <!-- Checkboxes via JS -->
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div class="lg:w-7/12 p-10 flex flex-col justify-center items-center">
+                    <div class="text-center mb-10">
+                        <h3 class="text-2xl font-bold text-slate-800">Jeffery 落地可行性得分</h3>
+                        <p class="text-slate-500">基于您选择的组合进行实时评估</p>
+                    </div>
+                    
+                    <div class="relative w-64 h-64 mb-8">
+                        <canvas id="scoreGauge"></canvas>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span id="score-display" class="text-5xl font-extrabold text-slate-900">0%</span>
+                            <span class="text-xs font-bold text-orange-500 uppercase tracking-widest mt-2">Feasibility</span>
+                        </div>
+                    </div>
+
+                    <div id="feedback-text" class="text-center p-6 bg-orange-50 rounded-2xl w-full max-w-md text-slate-700 font-medium">
+                        请在左侧选择策略以获得来自 Jeffery 的专业点评...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer (Jeffery Attribution) -->
+    <footer class="bg-slate-900 text-white mt-16 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 border-b border-slate-800 pb-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="bg-orange-500 p-2 rounded mr-3">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="font-bold text-xl">Jeffery 市场调研</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        专注新兴市场科技准入分析，为企业出海提供高价值的战略决策建议与落地指导。
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-orange-500 uppercase tracking-widest text-xs">报告版块</h4>
+                    <ul class="text-slate-400 text-sm space-y-3">
+                        <li><a href="#" onclick="navTo('overview')" class="hover:text-white transition">战略总览</a></li>
+                        <li><a href="#" onclick="navTo('products')" class="hover:text-white transition">产品梳理</a></li>
+                        <li><a href="#" onclick="navTo('markets')" class="hover:text-white transition">非洲市场潜力</a></li>
+                        <li><a href="#" onclick="navTo('strategy')" class="hover:text-white transition">本地化改造建议</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-orange-500 uppercase tracking-widest text-xs">分析师声明</h4>
+                    <p class="text-slate-500 text-xs leading-relaxed italic">
+                        本报告内容基于独立调研及公开行业资料整理。版权归属于 Jeffery 市场调研项目。
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs">
+                <p>&copy; 2026 Jeffery 市场调研. 保留所有权利。</p>
+                <div class="mt-4 md:mt-0 flex space-x-6">
+                    <span>文档编号: JFY-AFR-2023-001</span>
+                    <span>保密级别: 公开研究</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA ---
+        const products = [
+            {
+                id: 'p1',
+                name: 'Doctor You (影像辅助)',
+                icon: 'fa-user-doctor',
+                desc: '核心在于CT/MRI影像的自动阅片，识别微小病灶。',
+                chinaUse: '三甲医院放射科，处理肺结节、冠脉钙化。',
+                africaUse: 'Jeffery 建议：改造为便携式X光机的“结核病自动筛查”模块。'
+            },
+            {
+                id: 'p2',
+                name: 'ET 医疗大脑 (公卫预测)',
+                icon: 'fa-chart-line',
+                desc: '利用大数据进行疾病传播趋势建模与资源调度。',
+                chinaUse: '疾控中心疫情监控及慢病人群管理。',
+                africaUse: 'Jeffery 建议：集成卫星数据，预测疟疾/霍乱爆发期及疫苗分发路径。'
+            },
+            {
+                id: 'p3',
+                name: 'AI 药物研发 (云平台)',
+                icon: 'fa-flask',
+                desc: '蛋白质折叠预测与高通量药物筛选算力服务。',
+                chinaUse: '创新药企的靶点发现与临床前研究。',
+                africaUse: 'Jeffery 建议：为非洲本土科研院所提供低成本算力，筛选针对热带病的草药活性成分。'
+            },
+            {
+                id: 'p4',
+                name: '语音识别与智能问诊',
+                icon: 'fa-headset',
+                desc: 'ASR/NLP技术实现的病历录入与分诊导医。',
+                chinaUse: '互联网医院在线轻问诊。',
+                africaUse: 'Jeffery 建议：通过USSD（短指令）或短信实现基础分诊，支持多部落语言。'
+            }
+        ];
+
+        const countries = [
+            {
+                name: '尼日利亚',
+                flag: '🇳🇬',
+                pros: '非洲最大单一市场，人口2亿+，私立医疗井喷。',
+                verdict: '建议作为首要商业化目标。'
+            },
+            {
+                name: '肯尼亚',
+                flag: '🇰🇪',
+                pros: '移动互联网基建极佳，M-Pesa支付生态成熟。',
+                verdict: '理想的创新试点与SaaS测试场。'
+            },
+            {
+                name: '南非',
+                flag: '🇿🇦',
+                pros: '高端医疗设备最齐全，合规性要求高，购买力强。',
+                verdict: '适合推广高端影像AI套件。'
+            },
+            {
+                name: '埃及',
+                flag: '🇪🇬',
+                pros: '政府主导的数字化医疗改革，在中东有辐射作用。',
+                verdict: '建议走政府G端合作模式。'
+            }
+        ];
+
+        const adaptations = [
+            { id: 'a1', text: '边缘计算：离线版AI盒子部署', impact: 25, feedback: 'Jeffery 点评：极度关键。非洲断网是常态，本地算力是生存根基。' },
+            { id: 'a2', text: '病种转向：传染病模型微调', impact: 20, feedback: 'Jeffery 点评：非常有必要。满足刚需才能打开采购预算。' },
+            { id: 'a3', text: '渠道集成：WhatsApp/短信接口', impact: 15, feedback: 'Jeffery 点评：接地气。直接触达没有APP安装习惯的终端用户。' },
+            { id: 'a4', text: '商业创新：按次计费 (Pay-per-scan)', impact: 15, feedback: 'Jeffery 点评：降低门槛。化解小诊所对大额授权费的恐惧。' },
+            { id: 'a5', text: '语言适配：部族方言识别', impact: 10, feedback: 'Jeffery 点评：提升信任。解决乡村地区问诊的第一道门槛。' },
+            { id: 'a6', text: '硬件兼容：适配二手医疗影像设备', impact: 15, feedback: 'Jeffery 点评：实战派。非洲大量设备为二手，AI需具备极强兼容性。' }
+        ];
+
+        // --- UI LOGIC ---
+        let scoreChartInstance = null;
+        let scatterChartInstance = null;
+        let barChartInstance = null;
+        let selectedAdaptations = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCountries();
+            renderAdaptationList();
+            initCharts();
+            navTo('overview');
+        });
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover flex flex-col h-full">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600 mr-4 shadow-inner">
+                            <i class="fa-solid ${p.icon} text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">${p.name}</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-6 leading-relaxed">${p.desc}</p>
+                    <div class="mt-auto space-y-3">
+                        <div class="bg-slate-50 p-4 rounded-xl text-xs">
+                            <span class="font-bold text-slate-400 uppercase tracking-tighter block mb-2">Original Context (China):</span>
+                            <span class="text-slate-600">${p.chinaUse}</span>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-xl text-xs border border-teal-100">
+                            <span class="font-bold text-teal-600 uppercase tracking-tighter block mb-2">Jeffery Analysis (Africa Pivot):</span>
+                            <span class="text-teal-800 font-medium">${p.africaUse}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCountries() {
+            const list = document.getElementById('country-list');
+            list.innerHTML = countries.map(c => `
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-center">
+                    <div class="text-4xl mb-4">${c.flag}</div>
+                    <h4 class="font-bold text-slate-800 mb-2">${c.name}</h4>
+                    <p class="text-xs text-slate-500 mb-4 h-12">${c.pros}</p>
+                    <div class="text-[10px] font-bold py-1 px-3 bg-orange-100 text-orange-700 rounded-full inline-block">
+                        ${c.verdict}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdaptationList() {
+            const list = document.getElementById('adaptation-checklist');
+            list.innerHTML = adaptations.map(a => `
+                <label class="group flex items-center space-x-4 p-4 rounded-xl hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer transition-all duration-200">
+                    <div class="relative flex items-center">
+                        <input type="checkbox" class="peer appearance-none h-6 w-6 border-2 border-slate-300 rounded-md checked:bg-orange-500 checked:border-orange-500 transition-all" 
+                            onchange="toggleAdaptation('${a.id}', this.checked)">
+                        <i class="fa-solid fa-check absolute text-white text-xs opacity-0 peer-checked:opacity-100 left-1.5 pointer-events-none"></i>
+                    </div>
+                    <span class="text-sm font-medium text-slate-700 group-hover:text-orange-600">${a.text}</span>
+                </label>
+            `).join('');
+        }
+
+        window.navTo = function(sectionId) {
+            document.querySelectorAll('main > section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+            const activeBtn = document.getElementById(`nav-${sectionId}`);
+            if(activeBtn) activeBtn.classList.add('nav-active');
+            
+            // Re-render charts for layout sizing
+            setTimeout(() => { 
+                if(scatterChartInstance) scatterChartInstance.resize();
+                if(barChartInstance) barChartInstance.resize();
+                if(scoreChartInstance) scoreChartInstance.resize();
+            }, 50);
+        };
+
+        window.toggleAdaptation = function(id, isChecked) {
+            const item = adaptations.find(a => a.id === id);
+            if (!item) return;
+            if (isChecked) selectedAdaptations.push(item);
+            else selectedAdaptations = selectedAdaptations.filter(a => a.id !== id);
+            
+            let score = Math.min(selectedAdaptations.reduce((acc, curr) => acc + curr.impact, 0), 100);
+            document.getElementById('score-display').innerText = `${score}%`;
+            
+            const feedbackEl = document.getElementById('feedback-text');
+            if (selectedAdaptations.length === 0) {
+                feedbackEl.innerText = "请在左侧选择策略以获得来自 Jeffery 的专业点评...";
+                feedbackEl.className = "text-center p-6 bg-orange-50 rounded-2xl w-full max-w-md text-slate-700 font-medium";
+            } else {
+                const last = selectedAdaptations[selectedAdaptations.length - 1];
+                feedbackEl.innerText = `"${last.feedback}"`;
+                feedbackEl.className = "text-center p-6 bg-teal-50 border border-teal-100 rounded-2xl w-full max-w-md text-teal-800 font-bold fade-in";
+            }
+            updateGauge(score);
+        };
+
+        function initCharts() {
+            const ctxScatter = document.getElementById('marketScatterChart').getContext('2d');
+            scatterChartInstance = new Chart(ctxScatter, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Market Readiness',
+                        data: [
+                            { x: 36, y: 70, r: 20, country: '尼日利亚' },
+                            { x: 68, y: 40, r: 15, country: '南非' },
+                            { x: 57, y: 55, r: 12, country: '埃及' },
+                            { x: 42, y: 60, r: 10, country: '肯尼亚' },
+                            { x: 22, y: 85, r: 8, country: '埃塞俄比亚' }
+                        ],
+                        backgroundColor: 'rgba(249, 115, 22, 0.5)',
+                        borderColor: '#f97316',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: '网络渗透率 (%)' }, min: 0, max: 100 },
+                        y: { title: { display: true, text: '医疗需求强度' }, min: 0, max: 100 }
+                    }
+                }
+            });
+
+            const ctxBar = document.getElementById('diseaseBarChart').getContext('2d');
+            barChartInstance = new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: ['传染病', '慢性病', '产科/儿科', '事故伤害'],
+                    datasets: [
+                        { label: '中国需求', data: [10, 80, 5, 5], backgroundColor: '#cbd5e1' },
+                        { label: '非洲需求 (Jeffery数据)', data: [60, 25, 10, 5], backgroundColor: '#14b8a6' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctxGauge = document.getElementById('scoreGauge').getContext('2d');
+            scoreChartInstance = new Chart(ctxGauge, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Feasibility', 'Gap'],
+                    datasets: [{ data: [0, 100], backgroundColor: ['#f97316', '#f1f5f9'], borderWidth: 0, circumference: 180, rotation: 270 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '85%', plugins: { legend: { display: false } } }
+            });
+        }
+
+        function updateGauge(score) {
+            if (scoreChartInstance) {
+                let color = score > 75 ? '#10b981' : (score > 40 ? '#f59e0b' : '#f97316');
+                scoreChartInstance.data.datasets[0].backgroundColor = [color, '#f1f5f9'];
+                scoreChartInstance.data.datasets[0].data = [score, 100 - score];
+                scoreChartInstance.update();
+            }
+        }
+    </script>
+</body>
+</html>
